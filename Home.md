@@ -56,29 +56,22 @@ done | column -t
 
 This gives the total reads, then the total bases, then the average read length for each file.
 
-Output from forloop command:
-Sample_A_R1.fastq.gz  804650  120697500  150.0
-Sample_A_R2.fastq.gz  804650  120697500  150.0
-Sample_B_R1.fastq.gz  160930  24139500   150.0
-Sample_B_R2.fastq.gz  160930  24139500   150.0
-Sample_C_R1.fastq.gz  804650  120697500  150.0
-Sample_C_R2.fastq.gz  804650  120697500  150.0
-Sample_D_R1.fastq.gz  804650  120697500  150.0
-Sample_D_R2.fastq.gz  804650  120697500  150.0
-
 ### Results
 
 MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/step_1/fastreads/multireads/multiqc_report.html`
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
+```
+scp yourusername@ltrott3.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/step_1/fastreads/multiqc_report.html -j ./Downloads
+```
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | 1609300 | 241395000 | \- |
+| B | 321860| 48279000 | \- |
+| C | 1609300 | 241395000 | \- |
+| D | 1609300 | 241395000 | \- |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
