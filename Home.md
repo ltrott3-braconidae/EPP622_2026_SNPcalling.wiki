@@ -62,16 +62,18 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/step_1
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
+
+secure copy to Downloads directory on laptop:
 ```
-scp yourusername@ltrott3.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/step_1/fastreads/multiqc_report.html -j ./Downloads
+scp ltrott3@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/step_1/fastreads/multiqc_report.html -j ./Downloads
 ```
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | 1609300 | 241395000 | \- |
-| B | 321860| 48279000 | \- |
-| C | 1609300 | 241395000 | \- |
-| D | 1609300 | 241395000 | \- |
+| A | 1609300 | 241395000 | Good? |
+| B | 321860| 48279000 | Low Coverage |
+| C | 1609300 | 241395000 | Adapter Issues |
+| D | 1609300 | 241395000 | Low Quality Score |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
@@ -81,10 +83,30 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 
 ### Commands
 
-Comments 
+Comments
+Nano'd a thing I named snips.sh to run all samples thru fastp- the output *.3.* is because it took me 3 tries to get it right with the polyg trimming. 
 
 ```
-commands
+for R1 in *R*.fastq.gz
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+
+
+    fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        --thread 2 \
+        --json ${basename}.3.fastp.json \
+        --html ${basename}.3.fastp.html \
+        --trim_poly_g
+done
+
+scp ltrott3@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/test_reads/reads/*3.fastp.html ./Downloads
+
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
@@ -99,17 +121,32 @@ done | column -t
 This gives the total reads, then the total bases, then the average read length for each file.
 
 ### Results
+Sample_A_R1.fastq.gz          804650  120697500  150.0
+Sample_A_R1.trimmed.fastq.gz  804650  120685966  150.0
+Sample_A_R2.fastq.gz          804650  120697500  150.0
+Sample_A_R2.trimmed.fastq.gz  804650  120685945  150.0
+Sample_B_R1.fastq.gz          160930  24139500   150.0
+Sample_B_R1.trimmed.fastq.gz  160930  24138101   150.0
+Sample_B_R2.fastq.gz          160930  24139500   150.0
+Sample_B_R2.trimmed.fastq.gz  160930  24138092   150.0
+Sample_C_R1.fastq.gz          804650  120697500  150.0
+Sample_C_R1.trimmed.fastq.gz  788629  99262858   125.9
+Sample_C_R2.fastq.gz          804650  120697500  150.0
+Sample_C_R2.trimmed.fastq.gz  788629  99240549   125.8
+Sample_D_R1.fastq.gz          804650  120697500  150.0
+Sample_D_R1.trimmed.fastq.gz  804650  120667096  150.0
+Sample_D_R2.fastq.gz          804650  120697500  150.0
+Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
 
 MultiQC report path and name: `_______`
 
-For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| A | 1.6m | 1.6m | \- | \- |
+| B | 0.4m | 0.3m | \- | \- |
+| C | 1.6m | 1.6m | \- | \- |
+| D | 1.6m | 1.6m | \- | \- |
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
