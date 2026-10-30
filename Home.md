@@ -213,21 +213,43 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_step
 
 ### Commands
 
-Comments 
+Usual steps- make new directory for myself, copy over needed files from previous steps directory (symbolic links havent been working for me on my laptop) and then nano'd a couple .sh. Little confused but still seems to work. Not sure what to same file hence "sac.thing*" lol. Bcftools stats command to check out variants I think
 
 ```
-commands
+mkdir 4_step
+cd ../3_step
+cp *sorted.bam* ../4_step
+nano bcmile.sh 
+    bcftools mpileup \
+  -f /lustre/isaac24/proj/UTK0505/test2/ref/*fa \
+  -a AD,ADF,ADR,DP,SP \
+  -q 5 \
+  -d 250 \
+  -Ou \
+  -o sac.thing.pileup.bcf \
+  *.sorted.bam
+
+nano call.sh
+    bcftools call \
+  -m \
+  -v \
+  -Ob \
+  -o sac.thing.raw.bcf \
+  sac.thing.pileup.bcf
+
+bcftools stats sac.thing.raw.bcf > sac.thing.raw.stats.txt
+
 ```
 
 ### Results
 
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/4_step/sac.thing.raw.stats.txt`
 
 ## Step 5: Filtering (bcftools filter)
 
 ### Commands
 
-I am going to try a gentle filtering and more stingent filtering. (WARNING: These are different filters than what we have seen in class.)
+I am going to try a gentle filtering and more stringent filtering. (WARNING: These are different filters than what we have seen in class.)
 
 Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
 
@@ -312,7 +334,7 @@ Minimum one paragraph each.
 
 This is an evaluation of the pipeline you generated at the beginning of the learning module. Provide full sentences and thoughtful rationale.
 
-Model used:
+Model used: Chatgpt
 
 Date generated:
 
@@ -329,3 +351,4 @@ Minimum one paragraph each.
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+    I think this is pretty clear- sure I could ask AI to do this all for me and it likely could, however I believe it is necessary to have a fundamental understanding of what the code is and how specifically it functions. AI likes to write a lot of extra superfluous code for some reason, which I think would increase the chance for errors and cause extra work to fix. 
