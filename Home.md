@@ -151,16 +151,56 @@ MultiQC report path and name: `_______`
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
 ### Commands
-Comments 
+made new directory 3_step, copied *trimmed.* files from test_2/test_reads/reads to 3_step dir to try to make this easier and so I dont need a huge directory chain to grab? 
 
+Nano'd two different .sh: sambam.sh & samthing.sh. Based on code used in course, I think it worked?? 
 ```
-commands
+mkdir 3_step
+cp *trimmed.* ../../3_step
+nano sambam
+  
+for R1 in *_R1.trimmed.fastq.gz
+do
+   
+    SAMPLE="${R1##*/}"
+    SAMPLE="${SAMPLE%_R1.trimmed.fastq.gz}"
+
+    echo "$SAMPLE"
+
+    bwa-mem2 mem \
+        /lustre/isaac24/proj/UTK0505/test2/ref/*fa -t 2 \
+        "$R1" \
+        ${SAMPLE}_R2.trimmed.fastq.gz \
+      | samtools sort \
+        -@ 2 \
+        -o "${SAMPLE}.sorted.bam" \
+        -
+
+    samtools index "${SAMPLE}.sorted.bam"
+done
+
+nano samthing.sh
+    for bamfile in *bam
+do
+        SAMPLE=${bamfile%.sorted.bam}
+        echo $SAMPLE
+
+        samtools stats -@ 2 $bamfile > $SAMPLE.stats.txt
+        samtools flagstat -@ 2 $bamfile > $SAMPLE.flagstat.txt
+        samtools coverage $bamfile > $SAMPLE.coverage.txt
+
+done
+
+multiqc .
+
+scp ltrott3@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_step/multiqc_report.html ./Downloads
+
 ```
 
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_step/multiqc_data`
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
