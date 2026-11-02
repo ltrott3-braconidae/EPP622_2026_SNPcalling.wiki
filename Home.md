@@ -134,16 +134,17 @@ Sample_D_R1.trimmed.fastq.gz  804650  120667096  150.0
 Sample_D_R2.fastq.gz          804650  120697500  150.0
 Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
 
-MultiQC report path and name: `_______`
-
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/test_reads/reads/trimreads/multiqc_report.html`
+My directories are a mess 
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | 1.6m | 1.6m | \- | \- |
-| B | 0.4m | 0.3m | \- | \- |
-| C | 1.6m | 1.6m | \- | \- |
-| D | 1.6m | 1.6m | \- | \- |
+| A | 1.6m | 1.6m | 150 | 150|
+| B | 0.4m | 0.3m | 150| 150 |
+| C | 1.6m | 1.6m | 150| 125.8 |
+| D | 1.6m | 1.6m | 150| 150 |
 
+wait not sure if I was supposed to add together the mean lengths?? 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
 ### Commands
@@ -262,12 +263,9 @@ bcftools stats soft_filt.bcf.gz | less -S
 I also gunzip -k these (-k flag to keep originals) bcause I wasnt sure abt whether or not I should? But doesnt seem like it matters wit the -O? 
 
 ```bash
-# bcftools stats on gentle
-# bcftools stats on stringent
-
 # Okay I'm trying to compare all of these together with the help of the internet: bcftools stats -S soft_filt.bcf hard_filt.bcf.gz > compare.stats
 #didnt make the index I wanted, but it made a directory called /comparison_plots that has some stuff in it?
-
+#decided grep would be easier, I kept messing around with code and got mixed up
 cd ../ 5_step 
 grep -E "^SN" raw.stats soft.stats hard.stats
 #output: 
