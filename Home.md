@@ -252,26 +252,65 @@ Gentle: exclude variants with a QUAL less than 20 or less than 5 total read dept
 Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
 ```bash
-#filtering gentle
-#filtering stringent
+#filtering gentle: bcftools filter -s LowQual -e 'QUAL<20 || INFO/DP<5' sac.thing.raw.bcf -O z -o soft_filt.bcf.gz
+#filtering stringent: bcftools filter -e 'QUAL<30 || DP<10 || MQ<40' soft_filt.bcf.gz -O z -o hard_filt.bcf.gz
+
+#Viewing?: bcftools stats hard_filt.bcf.gz | less -S
+bcftools stats soft_filt.bcf.gz | less -S
+
 ```
+I also gunzip -k these (-k flag to keep originals) bcause I wasnt sure abt whether or not I should? But doesnt seem like it matters wit the -O? 
 
 ```bash
 # bcftools stats on gentle
 # bcftools stats on stringent
+
+# Okay I'm trying to compare all of these together with the help of the internet: bcftools stats -S soft_filt.bcf hard_filt.bcf.gz > compare.stats
+#didnt make the index I wanted, but it made a directory called /comparison_plots that has some stuff in it?
+
+cd ../ 5_step 
+grep -E "^SN" raw.stats soft.stats hard.stats
+#output: 
+raw.stats:SN	0	number of samples:	4
+raw.stats:SN	0	number of records:	4920
+raw.stats:SN	0	number of no-ALTs:	0
+raw.stats:SN	0	number of SNPs:	4920
+raw.stats:SN	0	number of MNPs:	0
+raw.stats:SN	0	number of indels:	0
+raw.stats:SN	0	number of others:	0
+raw.stats:SN	0	number of multiallelic sites:	0
+raw.stats:SN	0	number of multiallelic SNP sites:	0
+soft.stats:SN	0	number of samples:	4
+soft.stats:SN	0	number of records:	4920
+soft.stats:SN	0	number of no-ALTs:	0
+soft.stats:SN	0	number of SNPs:	4920
+soft.stats:SN	0	number of MNPs:	0
+soft.stats:SN	0	number of indels:	0
+soft.stats:SN	0	number of others:	0
+soft.stats:SN	0	number of multiallelic sites:	0
+soft.stats:SN	0	number of multiallelic SNP sites:	0
+hard.stats:SN	0	number of samples:	4
+hard.stats:SN	0	number of records:	4774
+hard.stats:SN	0	number of no-ALTs:	0
+hard.stats:SN	0	number of SNPs:	4774
+hard.stats:SN	0	number of MNPs:	0
+hard.stats:SN	0	number of indels:	0
+hard.stats:SN	0	number of others:	0
+hard.stats:SN	0	number of multiallelic sites:	0
+hard.stats:SN	0	number of multiallelic SNP sites:	0
 ```
 
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/5_step/soft.stats`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/5_step/hard.stats`
 
 | VCF | number of SNPs |
 | --- | --- |
-| raw | \- |
-| gentle | \- |
-| stringent | \- |
+| raw | 4920|
+| gentle | 4920|
+| stringent | 4774 |
 
 ## Step 6: Evaluation Against the Truth Set
 
