@@ -327,33 +327,293 @@ python3 evaluate_snps_v4.py \
 ```
 
 ```
-code
+python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls hard_filt.bcf.gz  --all-samples --tag strict --outdir outdir
+python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls soft_filt.bcf.gz  --all-samples --tag soft --outdir outdir
+python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls sac.thing.raw.bcf  --all-samples --tag raw --outdir outdir
 ```
 
 ## Directory structure
 
-From `this folder` that holds all my analysis, here is the directory structure (paste the output of: `tree .`):
+From `test_2` that holds all my analysis, here is the directory structure (paste the output of: `tree .`):
 
 ```
 #output of tree command:
+(snps) [ltrott3@sphinx test_2]$ tree
+.
+├── 3_step
+│   ├── multiqc_data
+│   │   ├── llms-full.txt
+│   │   ├── multiqc_citations.txt
+│   │   ├── multiqc_data.json
+│   │   ├── multiqc_general_stats.txt
+│   │   ├── multiqc.log
+│   │   ├── multiqc.parquet
+│   │   ├── multiqc_samtools_coverage.txt
+│   │   ├── multiqc_samtools_flagstat.txt
+│   │   ├── multiqc_samtools_stats.txt
+│   │   ├── multiqc_software_versions.txt
+│   │   ├── multiqc_sources.txt
+│   │   ├── samtools_alignment_plot.txt
+│   │   ├── samtools-coverage_Bases.txt
+│   │   ├── samtools-coverage_BQ.txt
+│   │   ├── samtools-coverage_Coverage.txt
+│   │   ├── samtools-coverage_Mean_depth.txt
+│   │   ├── samtools-coverage_MQ.txt
+│   │   ├── samtools-coverage_Reads.txt
+│   │   ├── samtools-coverage-table.txt
+│   │   ├── samtools-flagstat-pct-table.txt
+│   │   ├── samtools-flagstat-table.txt
+│   │   ├── samtools_insert_size.txt
+│   │   └── samtools-stats-dp.txt
+│   ├── multiqc_report3.html
+│   ├── multiqc_report.html
+│   ├── sambam.sh
+│   ├── Sample_A.coverage.txt
+│   ├── Sample_A.flagstat.txt
+│   ├── Sample_A_R1.trimmed.fastq.gz
+│   ├── Sample_A_R2.trimmed.fastq.gz
+│   ├── Sample_A.sorted.bam
+│   ├── Sample_A.sorted.bam.bai
+│   ├── Sample_A.stats.txt
+│   ├── Sample_B.coverage.txt
+│   ├── Sample_B.flagstat.txt
+│   ├── Sample_B_R1.trimmed.fastq.gz
+│   ├── Sample_B_R2.trimmed.fastq.gz
+│   ├── Sample_B.sorted.bam
+│   ├── Sample_B.sorted.bam.bai
+│   ├── Sample_B.stats.txt
+│   ├── Sample_C.coverage.txt
+│   ├── Sample_C.flagstat.txt
+│   ├── Sample_C_R1.trimmed.fastq.gz
+│   ├── Sample_C_R2.trimmed.fastq.gz
+│   ├── Sample_C.sorted.bam
+│   ├── Sample_C.sorted.bam.bai
+│   ├── Sample_C.stats.txt
+│   ├── Sample_D.coverage.txt
+│   ├── Sample_D.flagstat.txt
+│   ├── Sample_D_R1.trimmed.fastq.gz
+│   ├── Sample_D_R2.trimmed.fastq.gz
+│   ├── Sample_D.sorted.bam
+│   ├── Sample_D.sorted.bam.bai
+│   ├── Sample_D.stats.txt
+│   └── samthing.sh
+├── 4_step
+│   ├── 5_step
+│   ├── bam_listS4.txt
+│   ├── bcmile.sh
+│   ├── call.sh
+│   ├── multiqc_data
+│   │   ├── bcftools_stats_indel-lengths.txt
+│   │   ├── bcftools-stats-subtypes.txt
+│   │   ├── bcftools_stats_variant_depths.txt
+│   │   ├── bcftools_stats_vqc_Count_Indels.txt
+│   │   ├── bcftools_stats_vqc_Count_SNP.txt
+│   │   ├── bcftools_stats_vqc_Count_Transitions.txt
+│   │   ├── bcftools_stats_vqc_Count_Transversions.txt
+│   │   ├── llms-full.txt
+│   │   ├── multiqc_bcftools_stats.txt
+│   │   ├── multiqc_citations.txt
+│   │   ├── multiqc_data.json
+│   │   ├── multiqc_general_stats.txt
+│   │   ├── multiqc.log
+│   │   ├── multiqc.parquet
+│   │   ├── multiqc_software_versions.txt
+│   │   └── multiqc_sources.txt
+│   ├── multiqc_report4.html
+│   ├── sac.thing.pileup.bcf
+│   ├── sac.thing.raw.bcf
+│   ├── sac.thing.raw.stats.txt
+│   ├── Sample_A.sorted.bam
+│   ├── Sample_A.sorted.bam.bai
+│   ├── Sample_B.sorted.bam
+│   ├── Sample_B.sorted.bam.bai
+│   ├── Sample_C.sorted.bam
+│   ├── Sample_C.sorted.bam.bai
+│   ├── Sample_D.sorted.bam
+│   └── Sample_D.sorted.bam.bai
+├── 5_step
+│   ├── compare.stats
+│   ├── comparison_plots
+│   │   ├── counts_by_af.indels.dat
+│   │   ├── counts_by_af.snps.dat
+│   │   ├── depth.0.dat
+│   │   ├── plot.py
+│   │   ├── plot-vcfstats.log
+│   │   ├── tstv_by_af.0.dat
+│   │   └── tstv_by_qual.0.dat
+│   ├── gentle_filtered.bcf
+│   ├── hard_filt.bcf
+│   ├── hard_filt.bcf.gz
+│   ├── hard.stats
+│   ├── merge.chk
+│   ├── raw.stats
+│   ├── sac.thing.raw.bcf
+│   ├── soft_filt.bcf
+│   ├── soft_filt.bcf.gz
+│   └── soft.stats
+├── 6_step
+│   ├── evaluate_snps_v4.py
+│   ├── hard_filt.bcf.gz
+│   ├── hard.stats
+│   ├── outdir
+│   │   ├── Sample_A_soft_false_negatives.tsv
+│   │   ├── Sample_A_soft_false_positives.tsv
+│   │   ├── Sample_A_soft_genotype_confusion.tsv
+│   │   ├── Sample_A_strict_false_negatives.tsv
+│   │   ├── Sample_A_strict_false_positives.tsv
+│   │   ├── Sample_A_strict_genotype_confusion.tsv
+│   │   ├── Sample_B_soft_false_negatives.tsv
+│   │   ├── Sample_B_soft_false_positives.tsv
+│   │   ├── Sample_B_soft_genotype_confusion.tsv
+│   │   ├── Sample_B_strict_false_negatives.tsv
+│   │   ├── Sample_B_strict_false_positives.tsv
+│   │   ├── Sample_B_strict_genotype_confusion.tsv
+│   │   ├── Sample_C_soft_false_negatives.tsv
+│   │   ├── Sample_C_soft_false_positives.tsv
+│   │   ├── Sample_C_soft_genotype_confusion.tsv
+│   │   ├── Sample_C_strict_false_negatives.tsv
+│   │   ├── Sample_C_strict_false_positives.tsv
+│   │   ├── Sample_C_strict_genotype_confusion.tsv
+│   │   ├── Sample_D_soft_false_negatives.tsv
+│   │   ├── Sample_D_soft_false_positives.tsv
+│   │   ├── Sample_D_soft_genotype_confusion.tsv
+│   │   ├── Sample_D_strict_false_negatives.tsv
+│   │   ├── Sample_D_strict_false_positives.tsv
+│   │   ├── Sample_D_strict_genotype_confusion.tsv
+│   │   └── summary_all_runs.tsv
+│   ├── raw.stats
+│   ├── sac.thing.raw.bcf
+│   ├── soft_filt.bcf.gz
+│   ├── soft.stats
+│   ├── truth_snps.vcf
+│   └── truththing.py
+├── evaluate_snps_v4.py
+├── ref_thing
+│   └── ref
+│       ├── sacCer3.fa
+│       ├── sacCer3.fa.0123
+│       ├── sacCer3.fa.amb
+│       ├── sacCer3.fa.ann
+│       ├── sacCer3.fa.bwt.2bit.64
+│       ├── sacCer3.fa.fai
+│       └── sacCer3.fa.pac
+├── step_1
+│   └── fastreads
+│       ├── loopthing.py
+│       ├── multiqc_report.html
+│       ├── multireads
+│       │   ├── multiqc_data
+│       │   │   ├── fastqc_adapter_content_plot.txt
+│       │   │   ├── fastqc_overrepresented_sequences_plot.txt
+│       │   │   ├── fastqc_per_base_n_content_plot.txt
+│       │   │   ├── fastqc_per_base_sequence_quality_plot.txt
+│       │   │   ├── fastqc_per_sequence_gc_content_plot_Counts.txt
+│       │   │   ├── fastqc_per_sequence_gc_content_plot_Percentages.txt
+│       │   │   ├── fastqc_per_sequence_quality_scores_plot.txt
+│       │   │   ├── fastqc_sequence_counts_plot.txt
+│       │   │   ├── fastqc_sequence_duplication_levels_plot.txt
+│       │   │   ├── fastqc-status-check-heatmap.txt
+│       │   │   ├── fastqc_top_overrepresented_sequences_table.txt
+│       │   │   ├── llms-full.txt
+│       │   │   ├── multiqc_citations.txt
+│       │   │   ├── multiqc_data.json
+│       │   │   ├── multiqc_fastqc.txt
+│       │   │   ├── multiqc_general_stats.txt
+│       │   │   ├── multiqc.log
+│       │   │   ├── multiqc.parquet
+│       │   │   ├── multiqc_software_versions.txt
+│       │   │   └── multiqc_sources.txt
+│       │   └── multiqc_report.html
+│       ├── Sample_A_R1_fastqc.html
+│       ├── Sample_A_R1_fastqc.zip
+│       ├── Sample_A_R2_fastqc.html
+│       ├── Sample_A_R2_fastqc.zip
+│       ├── Sample_B_R1_fastqc.html
+│       ├── Sample_B_R1_fastqc.zip
+│       ├── Sample_B_R2_fastqc.html
+│       ├── Sample_B_R2_fastqc.zip
+│       ├── Sample_C_R1_fastqc.html
+│       ├── Sample_C_R1_fastqc.zip
+│       ├── Sample_C_R2_fastqc.html
+│       ├── Sample_C_R2_fastqc.zip
+│       ├── Sample_D_R1_fastqc.html
+│       ├── Sample_D_R1_fastqc.zip
+│       ├── Sample_D_R2_fastqc.html
+│       └── Sample_D_R2_fastqc.zip
+├── step_2
+├── test_reads
+│   └── reads
+│       ├── Sample_A.3.fastp.html
+│       ├── Sample_A.3.fastp.json
+│       ├── Sample_A_R1.fastq.gz
+│       ├── Sample_A_R1.trimmed.fastq.gz
+│       ├── Sample_A_R2.fastq.gz
+│       ├── Sample_A_R2.trimmed.fastq.gz
+│       ├── Sample_B.3.fastp.html
+│       ├── Sample_B.3.fastp.json
+│       ├── Sample_B_R1.fastq.gz
+│       ├── Sample_B_R1.trimmed.fastq.gz
+│       ├── Sample_B_R2.fastq.gz
+│       ├── Sample_B_R2.trimmed.fastq.gz
+│       ├── Sample_C.3.fastp.html
+│       ├── Sample_C.3.fastp.json
+│       ├── Sample_C_R1.fastq.gz
+│       ├── Sample_C_R1.trimmed.fastq.gz
+│       ├── Sample_C_R2.fastq.gz
+│       ├── Sample_C_R2.trimmed.fastq.gz
+│       ├── Sample_D.3.fastp.html
+│       ├── Sample_D.3.fastp.json
+│       ├── Sample_D_R1.fastq.gz
+│       ├── Sample_D_R1.trimmed.fastq.gz
+│       ├── Sample_D_R2.fastq.gz
+│       ├── Sample_D_R2.trimmed.fastq.gz
+│       ├── snips.sh
+│       ├── thingy.sh
+│       └── trimreads
+│           ├── multiqc_data
+│           │   ├── fastp_filtered_reads_plot.txt
+│           │   ├── fastp-insert-size-plot.txt
+│           │   ├── fastp-seq-content-gc-plot_Read_1_After_filtering.txt
+│           │   ├── fastp-seq-content-gc-plot_Read_1_Before_filtering.txt
+│           │   ├── fastp-seq-content-gc-plot_Read_2_After_filtering.txt
+│           │   ├── fastp-seq-content-gc-plot_Read_2_Before_filtering.txt
+│           │   ├── fastp-seq-content-n-plot_Read_1_After_filtering.txt
+│           │   ├── fastp-seq-content-n-plot_Read_1_Before_filtering.txt
+│           │   ├── fastp-seq-content-n-plot_Read_2_After_filtering.txt
+│           │   ├── fastp-seq-content-n-plot_Read_2_Before_filtering.txt
+│           │   ├── fastp-seq-quality-plot_Read_1_After_filtering.txt
+│           │   ├── fastp-seq-quality-plot_Read_1_Before_filtering.txt
+│           │   ├── fastp-seq-quality-plot_Read_2_After_filtering.txt
+│           │   ├── fastp-seq-quality-plot_Read_2_Before_filtering.txt
+│           │   ├── llms-full.txt
+│           │   ├── multiqc_citations.txt
+│           │   ├── multiqc_data.json
+│           │   ├── multiqc_fastp.txt
+│           │   ├── multiqc_general_stats.txt
+│           │   ├── multiqc.log
+│           │   ├── multiqc.parquet
+│           │   ├── multiqc_software_versions.txt
+│           │   └── multiqc_sources.txt
+│           └── multiqc_report.html
+└── truth_snps.vcf
 ```
 
 ### Results
 
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | raw | \- | \- | \- | \- | \- | \- |
-| A | gentle | \- | \- | \- | \- | \- | \- |
-| A | strict | \- | \- | \- | \- | \- | \- |
-| B | raw | \- | \- | \- | \- | \- | \- |
-| B | gentle | \- | \- | \- | \- | \- | \- |
-| B | strict | \- | \- | \- | \- | \- | \- |
-| C | raw | \- | \- | \- | \- | \- | \- |
-| C | gentle | \- | \- | \- | \- | \- | \- |
-| C | strict | \- | \- | \- | \- | \- | \- |
-| D | raw | \- | \- | \- | \- | \- | \- |
-| D | gentle | \- | \- | \- | \- | \- | \- |
-| D | strict | \- | \- | \- | \- | \- | \- |
+| A | raw | 4,875| 0| 125 | 1.0000 | 0.9750|  0.9873|
+| A | gentle | 4,875|  0| 125 |  1.0000 | 0.9750|  0.9873|
+| A | strict | 4,772| 0 | 228| 1.000 | 0.9544| 0.9767 |
+| B | raw | 4,422 |  23 | 578 | 0.9948| 0.8844 |  0.9364 |
+| B | gentle |  4,422| 23 |  578 |  0.9948 |  0.8844|  0.9364|
+| B | strict | 4,347 | 0 | 653 | 1.0000 | 0.8694|  0.9301|
+| C | raw |  4,871| 2 | 129 | 0.9996 | 0.9742 | 0.9867 |
+| C | gentle | 4,871| 2| 129 | 0.9996 | 0.9742 | 0.9867 |
+| C | strict | 4,772 |  0| 228| 1.0000 |  0.9544 |  0.9767 |
+| D | raw | 4,859 | 15| 141| 0.9969| 0.9718 |  0.9842 |
+| D | gentle | 4,859 |  15 | 141| 0.9969 | 0.9718 | 0.9842 |
+| D | strict |  4,761|  0| 239|  1.0000 | 0.9522|  0.9755 |
 
 ## Assignment Analysis - Questions to answer
 
