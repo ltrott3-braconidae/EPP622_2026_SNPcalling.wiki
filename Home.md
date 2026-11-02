@@ -256,7 +256,8 @@ Stringent: exclude variants with a QUAL less than 30 or less than 10 total read 
 #filtering gentle: bcftools filter -s LowQual -e 'QUAL<20 || INFO/DP<5' sac.thing.raw.bcf -O z -o soft_filt.bcf.gz
 #filtering stringent: bcftools filter -e 'QUAL<30 || DP<10 || MQ<40' soft_filt.bcf.gz -O z -o hard_filt.bcf.gz
 
-#Viewing?: bcftools stats hard_filt.bcf.gz | less -S
+#Viewing? 
+bcftools stats hard_filt.bcf.gz | less -S
 bcftools stats soft_filt.bcf.gz | less -S
 
 ```
@@ -316,18 +317,12 @@ bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/p
 
 Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
 
-Example of how to run evaluate_snps_v4.py:
-
-```bash
-python3 evaluate_snps_v4.py \
-    --truth truth_snps.vcf --calls <yourvcffile> \
-    --all-samples --tag strict --outdir outdir
-```
-
 ```
 python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls hard_filt.bcf.gz  --all-samples --tag strict --outdir outdir
 python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls soft_filt.bcf.gz  --all-samples --tag soft --outdir outdir
-python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls sac.thing.raw.bcf  --all-samples --tag raw --outdir outdir
+# file conversion thanks to Zane
+bcftools view sac.raw.thing.bcf -O v -o raw.sac.vcf
+python3 evaluate_snps_v4.py  --truth truth_snps.vcf --calls raw.sac.vcf  --all-samples --tag raw --outdir outdir
 ```
 
 ## Directory structure
