@@ -197,20 +197,20 @@ scp ltrott3@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_ste
 
 ### Results
 
-MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_step/multiqc_data`
+MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/ltrott/test_2/3_step/multiqc_report.html`
 
 | Sample | % mapped | % properly paired | Mean depth |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | 100%| 100% | 20.0x |
+| B | 100% | 100% | 4.0x |
+| C | 100% | 100% | 16.4x |
+| D | 100% | 100% | 19.1x |
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
 ### Commands
 
-Usual steps- make new directory for myself, copy over needed files from previous steps directory (symbolic links havent been working for me on my laptop) and then nano'd a couple .sh. Little confused but still seems to work. Not sure what to same file hence "sac.thing*" lol. Bcftools stats command to check out variants I think
+Usual steps- make new directory for myself, copy over needed files from previous steps directory (symbolic links havent been working for me on my laptop) and then nano'd a couple .sh. Little confused but still seems to work. Not sure what to same file hence "sac.thing*" lol. Bcftools stats command to check out variants I think, I was looking at bcftools online and thought maybe itd be worth checking out the stats command.
 
 ```
 mkdir 4_step
@@ -589,6 +589,7 @@ From `test_2` that holds all my analysis, here is the directory structure (paste
 │           │   └── multiqc_sources.txt
 │           └── multiqc_report.html
 └── truth_snps.vcf
+#in retrospect I think my organization is insane I guess
 ```
 
 ### Results
