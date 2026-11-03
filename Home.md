@@ -612,12 +612,16 @@ From `test_2` that holds all my analysis, here is the directory structure (paste
 | D | strict |  4,761|  0| 239|  1.0000 | 0.9522|  0.9755 |
 
 ## Assignment Analysis - Questions to answer
+fyi I like em dashes and used them irl before ai so if you see any thats me, not a computer!
 
 Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
+I think samples A & C seemed to be the best overall, sample B seems to have been the lower quality read etc.
+Well, I know high read count doesnt necessarily mean good quality- so something with a high count/depth may also contain a lot of junk, and a good read quality alone doesnt necessarily mean you got a good SNP call. I think both high coverage and good quality/accuracy of reads are kind of required in tandem to produce a quality SNP call. 
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
+I think stricter filtering, while it works really well to get rid of the false positives, also gets rid of false negatives (true positives?), which I think seems to in turn bring down the final F1 score- as seen in Sample A. I think that maybe more stringent filtering is better for when youre starting with low quality/low coverage, but gentle is better for higher quality reads so you dont loose too many true positives via false negatives. 
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
