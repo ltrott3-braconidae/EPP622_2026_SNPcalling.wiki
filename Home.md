@@ -253,8 +253,10 @@ Gentle: exclude variants with a QUAL less than 20 or less than 5 total read dept
 Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
 ```bash
-#filtering gentle: bcftools filter -s LowQual -e 'QUAL<20 || INFO/DP<5' sac.thing.raw.bcf -O z -o soft_filt.bcf.gz
-#filtering stringent: bcftools filter -e 'QUAL<30 || DP<10 || MQ<40' soft_filt.bcf.gz -O z -o hard_filt.bcf.gz
+#filtering gentle: 
+bcftools filter -s LowQual -e 'QUAL<20 || INFO/DP<5' sac.thing.raw.bcf -O z -o soft_filt.bcf.gz
+#filtering stringent: 
+bcftools filter -e 'QUAL<30 || DP<10 || MQ<40' soft_filt.bcf.gz -O z -o hard_filt.bcf.gz
 
 #Viewing? 
 bcftools stats hard_filt.bcf.gz | less -S
@@ -625,19 +627,23 @@ This is an evaluation of the pipeline you generated at the beginning of the lear
 
 Model used: Chatgpt
 
-Date generated:
+Date generated: I did not keep track of this but I did it like a week before it was due for the initial submission.
 
-Exact prompt:
+Exact prompt: “Could you please write me a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF.”
 
 Minimum one paragraph each.
 
 > Three things it got right.
+I think it got the samtools sorting mostly correct? and some of the bcftools filtering & syntax, but I think in general the syntax strays pretty far from what I've learned in class. I'm not sure about how flexible syntax can be to get the same result for a specific task, so I'm really not sure if some of this code is junk or not.
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
+For one, syntax flexibility. I think in general theres like 100 ways to do something that'll yield the same results, but I'm not really sure how much variability like that there is in code/for specific tools like bcftools. I think I also need to learn a bit more about interpreting the results from these pipelines in general- I dont have much of a background in genetics etc so some of this has been a little over my head. I also need to learn a bit more about flags- I understand them better now after this class, but flags for specific tools are still easy for me to get mixed around.
 
 > How specifically would you assess the results of this pipeline for accuracy?
+I would likely cross-reference it with either the coursework pages directly, potentially with other published pipelines, and maybe even with ai again. Sometimes to test these I just run the code and see what errors pop up (I have NEVER received error-free code from ai, sometimes its been 100% junk!)
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
+I mean all of the labs together gave me a much better idea of how the code works- flag functionality and syntax. Especially the later- I think in the ai code I'm seeing a lot of nonsensical syntax. I already have an inherent distrust of what ai tells me anyways. I also learned how to write the code for individual steps like sorting and using bcftools which has made spotting some of these errors in ai easier. 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
-    I think this is pretty clear- sure I could ask AI to do this all for me and it likely could, however I believe it is necessary to have a fundamental understanding of what the code is and how specifically it functions. AI likes to write a lot of extra superfluous code for some reason, which I think would increase the chance for errors and cause extra work to fix. 
+    I think this is pretty clear- sure I could ask AI to do this all for me and it likely could eventually, however I believe it is necessary to have a fundamental understanding of what the code is and how specifically it functions. AI likes to write a lot of extra superfluous code for some reason, which I think would increase the chance for errors and cause extra work to fix. 
