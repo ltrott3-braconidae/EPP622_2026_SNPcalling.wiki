@@ -312,6 +312,8 @@ bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/p
 | gentle | 4920|
 | stringent | 4774 |
 
+I filtered the gentle stuff again but it comes up with the same results!
+
 ## Step 6: Evaluation Against the Truth Set
 
 ### Commands
