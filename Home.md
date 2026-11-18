@@ -1,11 +1,10 @@
 Welcome to the EPP622_2026_SNPcalling wiki!
 # Lab Notebook Wiki — Template
 
-**Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
 
 Your Name: Lark Trott
 
-Server: Sphinx (or Isaac?)
+Server: Sphinx 
 
 Repository URL: https://github.com/ltrott3-braconidae/EPP622_2026_SNPcalling
 
@@ -624,6 +623,18 @@ Well, I know high read count doesnt necessarily mean good quality- so something 
 I think stricter filtering, while it works really well to get rid of the false positives, also gets rid of false negatives (true positives?), which I think seems to in turn bring down the final F1 score- as seen in Sample A. I think that maybe more stringent filtering is better for when youre starting with low quality/low coverage, but gentle is better for higher quality reads so you dont loose too many true positives via false negatives. 
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+
+<img width="1423" height="703" alt="image" src="https://github.com/user-attachments/assets/724c38e3-ecc8-40c5-95ed-6b13723f06f5" />
+False Positive, Sample D raw. NC_001148.4:851997. There is really only one read supporting the alt G, and the phred score is also pretty low. Sample D was the low quality sample, plus with the super low read depth of 1, so maybe this call was a FP because of a problem with the sample itself? The mapping quality was pretty good which is why I'm not sure it's really a coverage thing? It seems like it was just a mistake or artifact.
+
+<img width="1423" height="662" alt="image" src="https://github.com/user-attachments/assets/dbdfe512-ac2d-4945-b7bb-95a7cacce1c0" />
+Sample B raw FP. NC_001136.10:139214. Low coverage sample. Phred score is extremely low at 3.44, but it has very high local read depth (52!) so coverage in this specific region wasnt too bad. Maybe a sequencing/amplification error as the DP4 looks like is supports the reference allele? (_30|19_|2|1)
+
+<img width="1423" height="662" alt="image" src="https://github.com/user-attachments/assets/b5f7be78-4791-4326-814f-65f118aaaf4b" />
+Sample D strict False Negative. NC_001135.5:235654. Again with the low qual sample. The A->G call was correct, but in the track for Sample D.sorted.bam there is a T- so I think this FN is just a misread or alignment error.
+
+<img width="1463" height="705" alt="image" src="https://github.com/user-attachments/assets/7d885e16-0a84-4725-b05e-847490082144" />
+Sample C raw FN. NC_001137.3:447151. Both my soft and strict filtering indicate this as a FN I think. But also, 17 out of 18 reads supports this as an A allele. Could this actually be an error or misread in the truth set? Otherwise maybe its a FN because of the read support- the program thinks its a true negative because it is an unexpected variant. I think that may be the answer! 
 
 ## AI Analysis - Pipeline Audit
 
