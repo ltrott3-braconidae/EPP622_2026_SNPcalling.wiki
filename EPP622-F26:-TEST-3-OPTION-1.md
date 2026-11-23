@@ -1,6 +1,6 @@
 Stuff for test 3!!
 
-Setup:
+Setup, because I'm not sure I had actually done this lab in class:
 ```
 mkdir test_3
 cd ../
@@ -25,7 +25,8 @@ Unknown option: compress_output
 Unknown option: distance
 ERROR: Failed to parse command-line flags
 ```
-Because apparently I have to do everything the hard way and am easily confused when coding??!!
+Because apparently I have to do everything the hard way and am easily confused when coding??!! And then Tabix would forget how to work when I tooled around with it further?? And then as it turns out I didn't need to do this anyways LOL.
+
 Anyways, I nano'd this instead after copying the module3_data directory into my own (this is the same code from class with minor edits like username and directory changes):
 ```
 #!/bin/bash
