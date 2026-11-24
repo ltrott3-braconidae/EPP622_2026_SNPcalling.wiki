@@ -70,3 +70,9 @@ do
 done
 ```
 Plan is that after this finishes running I'll make a similar nano for the whole genome.
+I later realized my organization is trash again, so I had so go back and remove an extra ./analyses directory bcause that directory was included in the module3_data I cp'd over. IDK I'm including stuff like this bcause I am also just trying to keep track of everything I've tried etc. Sorry not sorry for the mess lol. 
+```
+rm -r analyses/
+# -r flag to remove directory, not file
+```
+
