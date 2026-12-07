@@ -75,4 +75,98 @@ I later realized my organization is trash again, so I had so go back and remove 
 rm -r analyses/
 # -r flag to remove directory, not file
 ```
+I also did this really cool thing where I copy/pasta'd the above minimap code and while I changed some to use the whole genome insted of chromosome 9, I forgot to change the name of the output so I kept accidentally overwriting my files repeatedly LOL. Anyways, heres what I used finally for the whole genome:
+```
+nano wholeg.sh
 
+#!/bin/bash
+#SBATCH --job-name minimapwholeg
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=08:00:00
+#SBATCH --mem=60G
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=ltrott3@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate svs
+
+# Run minimap2 on two sequence sets
+for FASTQ in /lustre/isaac24/proj/UTK0505/ltrott/test_3/module3_data/analyses/01_fastplong/*trimmed.fq.gz
+do
+
+  # The */ matches any text ending with a forward slash.
+  SAMPLE="${FASTQ##*/}"
+  # second, remove trimmed.fq.gz from the file name
+  SAMPLE="${SAMPLE%.trimmed.fq.gz}"
+
+  # minimap2 memory is based on index size; samtools is memory per thread
+
+  minimap2 \
+  -a -x map-hifi \
+  -t 7 \
+  /lustre/isaac24/proj/UTK0505/ltrott/test_3/module3_data/reference_genome/AppSpring_1.0.0_Hap1.Chr.fasta \
+  $FASTQ \
+  | samtools sort -@ 7 -m 6G -O BAM \
+  -o $SAMPLE.bam
+
+  samtools index $SAMPLE.bam
+  samtools stats $SAMPLE.bam > $SAMPLE.stats.wholenew.txt
+  samtools coverage $SAMPLE.bam > $SAMPLE.coverage.wholenew.txt
+done
+``` 
+In the future I am going to change the partition & qos to short, as that may actually run faster as apparently the wait is shorter than the campus partition etc.
+
+So that worked and now I have a whole lotta files.
+So now I think I'm doing this to call structural variants on my new bams?: 
+```
+#!/bin/bash
+#SBATCH --job-name cutesv
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=1:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=ltrott3@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate svs
+
+# Run cutesv on two sequence sets
+for BAM in /lustre/isaac24/proj/UTK0505/ltrott/test_3/module3_data/analyses/02_minimap2/*bam
+do
+ # The */ matches any text ending with a forward slash.
+  SAMPLE="${BAM##*/}"
+  # second, remove .bam from the file name
+  SAMPLE="${SAMPLE%.bam}"
+
+  echo $SAMPLE
+
+  # We need a working directory, separate for each sample, for cutesv
+  mkdir -p ${SAMPLE}_workdir
+
+  cuteSV \
+  $BAM \
+  /lustre/isaac24/proj/UTK0505/module3_data/AppSpring_1.0.0_Hap1.Chr.fasta \
+  $SAMPLE.vcf \
+  ${SAMPLE}_workdir \
+  --max_cluster_bias_INS 1000 \
+  --diff_ratio_merging_INS 0.9 \
+  --max_cluster_bias_DEL 1000 \
+  --diff_ratio_merging_DEL 0.5 \
+  --genotype \
+  --threads 8
+
+done
+
+```
+Which is based on the cutesv.qsh that already existed in the module 3 data directory that I had copied over into my test 3 stuff. 
+
+That failed, had an exit code 1 but I'm not entirely sure where the code went wrong.
