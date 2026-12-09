@@ -176,6 +176,7 @@ Hell yeah that was it. Although the working directory thing didnt seem to work t
 
 Heres the file path for the vcf files- both appspring and cherbrave: /lustre/isaac24/proj/UTK0505/ltrott/test_3/module3_data/analyses/03_cutesv/tryagain
 
+```
 cat AppSpring2.vcf.stats.txt 
 Len	Del	Dup	Inv	INS	TRA	UNK
 0-50bp	3069	0	2	3152	0	0
@@ -184,7 +185,7 @@ Len	Del	Dup	Inv	INS	TRA	UNK
 1000-10000bp	1440	116	23	1399	0	0
 10000+bp	387	22	15	17	0	0
 
-
+```
 
 
 
