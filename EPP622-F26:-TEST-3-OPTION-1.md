@@ -279,3 +279,24 @@ SN	pairs with other orientation:	0
 SN	pairs on different chromosomes:	0
 SN	percentage of properly paired reads (%):	0.0
 ```
+
+For chromesome 9 (from in class- all reads against only C9):
+```
+Len     Del     Dup     Inv     INS     TRA     UNK
+0-50bp  3892    0	3	3836    0	0
+50-100bp        3110    0	4	3030    0	0
+100-1000bp	5529    104     57	4115    0	0
+1000-10000bp    2411    338     73	2712    0	0
+10000+bp        666     87	67	61	0	0
+
+```
+And this is for whole genome subset to chrom9:
+```
+Len     Del     Dup     Inv     INS     TRA     UNK
+0-50bp  1217    0	0	1009    427     0
+50-100bp        715     0	0	630     0	0
+100-1000bp	779     1	5	636     0	0
+1000-10000bp    489     6	7	283     0	0
+10000+bp        149     6	7	15	0	0
+
+```
