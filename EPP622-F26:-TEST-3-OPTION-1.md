@@ -177,6 +177,8 @@ Hell yeah that was it. Although the working directory thing didnt seem to work t
 Heres the file path for the vcf files- both appspring and cherbrave: /lustre/isaac24/proj/UTK0505/ltrott/test_3/module3_data/analyses/03_cutesv/tryagain
 
 ```
+#VCF file stats:
+
 cat AppSpring2.vcf.stats.txt 
 Len	Del	Dup	Inv	INS	TRA	UNK
 0-50bp	3069	0	2	3152	0	0
@@ -185,7 +187,95 @@ Len	Del	Dup	Inv	INS	TRA	UNK
 1000-10000bp	1440	116	23	1399	0	0
 10000+bp	387	22	15	17	0	0
 
+cat CherBrave3.vcf.stats.txt 
+Len	Del	Dup	Inv	INS	TRA	UNK
+0-50bp	3892	0	3	3836	0	0
+50-100bp	3110	0	4	3030	0	0
+100-1000bp	5529	104	57	4115	0	0
+1000-10000bp	2411	338	73	2712	0	0
+10000+bp	666	87	67	61	0	0
+
 ```
+Doing some bam things, first for Cherbrave:
+```
+SN	raw total sequences:	2172689	# excluding supplementary and secondary reads
+SN	filtered sequences:	0
+SN	sequences:	2172689
+SN	is sorted:	1	# sorted by coordinate
+SN	1st fragments:	2172689
+SN	last fragments:	0
+SN	reads mapped:	2170659
+SN	reads mapped and paired:	0	# paired-end technology bit set + both mates mapped
+SN	reads unmapped:	2030
+SN	reads properly paired:	0	# proper-pair bit set
+SN	reads paired:	0	# paired-end technology bit set
+SN	reads duplicated:	0	# PCR or optical duplicate bit set
+SN	reads MQ0:	2101	# mapped and MQ=0
+SN	reads QC failed:	0
+SN	non-primary alignments:	1255712
+SN	supplementary alignments:	734111
+SN	total length:	32298442753	# ignores clipping
+SN	total first fragment length:	32298442753	# ignores clipping
+SN	total last fragment length:	0	# ignores clipping
+SN	bases mapped:	32277981506	# ignores clipping
+SN	bases mapped (cigar):	32050847037	# more accurate
+SN	bases trimmed:	0
+SN	bases duplicated:	0
+SN	mismatches:	1577390090	# from NM fields
+SN	error rate:	4.921524e-02	# mismatches / bases mapped (cigar)
+SN	average length:	14866
+SN	average first fragment length:	14866
+SN	average last fragment length:	0
+SN	maximum length:	52767
+SN	maximum first fragment length:	52767
+SN	maximum last fragment length:	0
+SN	average quality:	80.7
+SN	insert size average:	0.0
+SN	insert size standard deviation:	0.0
+SN	inward oriented pairs:	0
+SN	outward oriented pairs:	0
+SN	pairs with other orientation:	0
+SN	pairs on different chromosomes:	0
+SN	percentage of properly paired reads (%):	0.0
 
-
-
+#Appsring:
+SN	raw total sequences:	999574	# excluding supplementary and secondary reads
+SN	filtered sequences:	0
+SN	sequences:	999574
+SN	is sorted:	1	# sorted by coordinate
+SN	1st fragments:	999574
+SN	last fragments:	0
+SN	reads mapped:	988414
+SN	reads mapped and paired:	0	# paired-end technology bit set + both mates mapped
+SN	reads unmapped:	11160
+SN	reads properly paired:	0	# proper-pair bit set
+SN	reads paired:	0	# paired-end technology bit set
+SN	reads duplicated:	0	# PCR or optical duplicate bit set
+SN	reads MQ0:	530	# mapped and MQ=0
+SN	reads QC failed:	0
+SN	non-primary alignments:	364281
+SN	supplementary alignments:	303933
+SN	total length:	16603586457	# ignores clipping
+SN	total first fragment length:	16603586457	# ignores clipping
+SN	total last fragment length:	0	# ignores clipping
+SN	bases mapped:	16410191485	# ignores clipping
+SN	bases mapped (cigar):	16357719146	# more accurate
+SN	bases trimmed:	0
+SN	bases duplicated:	0
+SN	mismatches:	461153386	# from NM fields
+SN	error rate:	2.819179e-02	# mismatches / bases mapped (cigar)
+SN	average length:	16611
+SN	average first fragment length:	16611
+SN	average last fragment length:	0
+SN	maximum length:	47369
+SN	maximum first fragment length:	47369
+SN	maximum last fragment length:	0
+SN	average quality:	77.7
+SN	insert size average:	0.0
+SN	insert size standard deviation:	0.0
+SN	inward oriented pairs:	0
+SN	outward oriented pairs:	0
+SN	pairs with other orientation:	0
+SN	pairs on different chromosomes:	0
+SN	percentage of properly paired reads (%):	0.0
+```
