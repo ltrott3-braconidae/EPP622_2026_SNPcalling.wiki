@@ -188,7 +188,7 @@ Len	Del	Dup	Inv	INS	TRA	UNK
 10000+bp	666	87	67	61	0	0
 
 ```
-Doing some bam things for Cherbrave:
+Doing some bam things for Cherbrave, first is the whole genome and second is from chromosome 9:
 ```
 head -n 50 (file)
 
@@ -277,7 +277,7 @@ SN	percentage of properly paired reads (%):	0.0
 
 ```
 
-Survivor stats for chromesome 9 (from in class- all reads against only C9):
+Survivor stats for chromosome 9 (from in class- all reads against only C9):
 ```
 Len     Del     Dup     Inv     INS     TRA     UNK
 0-50bp  3892    0	3	3836    0	0
@@ -297,3 +297,12 @@ Len     Del     Dup     Inv     INS     TRA     UNK
 10000+bp        149     6	7	15	0	0
 
 ```
+
+Now its time for a reflection!
+
+How many SV calls on chromosome 9 did we get in lab, and how many do you get on chromosome 9 when you map to the whole genome? Break the comparison down by SV type. How do you interpret the change?
+
+
+Well, I think the first obvious one is that the reads mapped numbers are super different- whole genome is 2170659 whereas for chromosome 9 reads mapped are 1947086, which makes sense as I think there'd be reads unmappable to the chromosome (I think that makes sense?). As far as red flags go, I think I'd be concerned at the reads unmapped numbers- 2030 vs 225603 is a significant difference and I'd be wondering if I had made an error with such a large number of unmapped reads. I also think certainly that there would be an increase in SV calls on chromosome 9 (from the lab), as all the extra reads would result in misinterpretations by the code. 
+
+I think there are a lot of situations where we wouldnt have a complete reference! for one, it could be the genome is from an organism that isn't well studied nor a model organism. Or- and this happens a lot in entomology- perhaps what was assumed to be a single species has been discovered to be a cryptic species complex, and then the genomes of the new species discovered in this group havent been equally assessed/sequenced. I think then the mismapping could get super confusing when differentiating between them, and it would make tracking their actually taxonomy much more difficult. 
