@@ -57,4 +57,27 @@ After some tooling around, I was able to get this script working correctly to ru
 ```
 STAR --runMode genomeGenerate --genomeDir ./index_star --genomeFastaFiles ./GCA_000001735.2_TAIR10.1_genomic.fna --runThreadN 8 --genomeSAindexNbases 12 --sjdbGTFfile ./genomic_modified.gff --sjdbGTFtagExonParentTranscript Parent--sjdbOverhang 149
 ```
-I was having problems as I had added the ./index_star before some of the files as per the script provided by the Ryan files, however I was already in that directory so it was causing fatal errors! I am pleased with myself for figuring it out!
+Yay that worked! I was having problems as I had added the ./index_star before some of the files as per the script provided by the Ryan files, however I was already in that directory so it was causing fatal errors! I am pleased with myself for figuring it out! I had also initially made a nano with this script too as I thought it'd make it easier to edit, and then when I got the same errors again I retyped the code itself from the Ryan files etc etc. 
+
+Hmm when tring to run this:
+```
+STAR \
+ --genomeDir ./index_star/index_star \    #this is where I added the extra directory path
+ --readFilesIn ./Col_0h_rep1_1.fastq.gz ./Col_0h_rep1_2.fastq.gz \
+ --runThreadN 8 \
+ --readFilesCommand zcat \
+ --outFileNamePrefix ./Col_0h_rep1. \
+ --outSAMtype BAM SortedByCoordinate
+```
+ I am getting this error:
+```
+Dec 10 11:34:18 ..... started STAR run
+Dec 10 11:34:18 ..... loading genome
+
+EXITING because of FATAL ERROR: could not open genome file ./index_star//genomeParameters.txt
+SOLUTION: check that the path to genome files, specified in --genomeDir is correct and the files are present, and have user read permsissions
+
+Dec 10 11:34:18 ...... FATAL ERROR, exiting
+```
+And I cant seem to find the genome parameters.txt file that it needs. So I think I'm missing a step somewhere in my setup? IDK. 
+Used Tree command to search for this file- I had two separate index_star directories somehow?? So I made a change to the script to reflect that, which I've now added to what I've recorded here.
