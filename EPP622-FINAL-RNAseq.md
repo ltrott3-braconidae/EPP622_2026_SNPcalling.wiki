@@ -88,3 +88,25 @@ A DESeq2 (or equivalent) results table of differentially expressed genes, with y
 At least two diagnostic/result plots — e.g. PCA or sample-distance heatmap, plus an MA plot or volcano plot.
 
 So, for the samtools stats things, I am going to go back a few pages and borrow some script from test 2.
+Which hasnt been working because of my bogus file paths and also I made the mistake of moving a file to a different directory, which seemed like a good idea at the time, but in doing so the file got corrupted. I'll never move another file again LOL (jk). 
+
+So I've still been having issues- Im rerunning the STAR stuff to overwrite the corrupted file with a working one, and then I used a little bit of ai to make this new script:
+```
+for bamfile in *.bam; do
+    if ! samtools quickcheck "$bamfile"; then
+        echo "Skipping corrupted or empty BAM: $bamfile"
+        continue
+    fi
+
+    SAMPLE=${bamfile%.out.bam}
+    echo "Processing $SAMPLE"
+
+    samtools stats -@ 2 "$bamfile" > "$SAMPLE.stats.txt"
+    samtools flagstat -@ 2 "$bamfile" > "$SAMPLE.flagstat.txt"
+    samtools coverage "$bamfile" > "$SAMPLE.coverage.txt"
+done
+
+multiqc .
+```
+Which maybe in retrospect I should delete that multiqc part- I had tested this and now I have a buncha junk multiqc reports floating around. Whoops.
+
