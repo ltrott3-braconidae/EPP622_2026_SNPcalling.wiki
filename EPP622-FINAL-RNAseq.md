@@ -80,4 +80,11 @@ SOLUTION: check that the path to genome files, specified in --genomeDir is corre
 Dec 10 11:34:18 ...... FATAL ERROR, exiting
 ```
 And I cant seem to find the genome parameters.txt file that it needs. So I think I'm missing a step somewhere in my setup? IDK. 
-Used Tree command to search for this file- I had two separate index_star directories somehow?? So I made a change to the script to reflect that, which I've now added to what I've recorded here.
+Used Tree command to search for this file- I had two separate index_star directories somehow?? So I made a change to the script to reflect that, which I've now added to what I've recorded here. Ran very nicely once I got that figured out!
+
+I think next I need to: 
+Mapping statistics for every sample from samtools stats, combined with multiqc (this is not in Ryan's labs, but we learned it in module 2)
+A DESeq2 (or equivalent) results table of differentially expressed genes, with your significance thresholds stated explicitly.
+At least two diagnostic/result plots — e.g. PCA or sample-distance heatmap, plus an MA plot or volcano plot.
+
+So, for the samtools stats things, I am going to go back a few pages and borrow some script from test 2.
