@@ -82,11 +82,6 @@ Dec 10 11:34:18 ...... FATAL ERROR, exiting
 And I cant seem to find the genome parameters.txt file that it needs. So I think I'm missing a step somewhere in my setup? IDK. 
 Used Tree command to search for this file- I had two separate index_star directories somehow?? So I made a change to the script to reflect that, which I've now added to what I've recorded here. Ran very nicely once I got that figured out!
 
-I think next I need to: 
-Mapping statistics for every sample from samtools stats, combined with multiqc (this is not in Ryan's labs, but we learned it in module 2)
-A DESeq2 (or equivalent) results table of differentially expressed genes, with your significance thresholds stated explicitly.
-At least two diagnostic/result plots — e.g. PCA or sample-distance heatmap, plus an MA plot or volcano plot.
-
 So, for the samtools stats things, I am going to go back a few pages and borrow some script from test 2.
 Which hasnt been working because of my bogus file paths and also I made the mistake of moving a file to a different directory, which seemed like a good idea at the time, but in doing so the file got corrupted. I'll never move another file again LOL (jk). 
 
@@ -108,5 +103,88 @@ done
 
 multiqc .
 ```
-Which maybe in retrospect I should delete that multiqc part- I had tested this and now I have a buncha junk multiqc reports floating around. Whoops.
+Which maybe in retrospect I should delete that multiqc part- I had tested this and now I have a buncha junk multiqc reports floating around. Whoops. But it seems like its all working now? 
+
+report filepath: /lustre/isaac24/proj/UTK0505/ltrott/final/multiqc_report_3.html
+idk if I need to include this, but just in case?:
+```
+SN      raw total sequences:    51099723        # excluding supplementary and secondary reads
+SN      filtered sequences:     0
+SN      sequences:      51099723
+SN      is sorted:      1       # sorted by coordinate
+SN      1st fragments:  25551474
+SN      last fragments: 25548249
+SN      reads mapped:   51099723
+SN      reads mapped and paired:        51094264        # paired-end technology bit set + both mates mapped
+SN      reads unmapped: 0
+SN      reads properly paired:  51094264        # proper-pair bit set
+SN      reads paired:   51099723        # paired-end technology bit set
+SN      reads duplicated:       0       # PCR or optical duplicate bit set
+SN      reads MQ0:      32230   # mapped and MQ=0
+SN      reads QC failed:        0
+SN      non-primary alignments: 1104459
+SN      supplementary alignments:       0
+SN      total length:   7361981965      # ignores clipping
+SN      total first fragment length:    3689858283      # ignores clipping
+SN      total last fragment length:     3672123682      # ignores clipping
+SN      bases mapped:   7361981965      # ignores clipping
+SN      bases mapped (cigar):   7324443120      # more accurate
+SN      bases trimmed:  0
+SN      bases duplicated:       0
+SN      mismatches:     0       # from NM fields
+SN      error rate:     0.000000e+00    # mismatches / bases mapped (cigar)
+SN      average length: 144
+SN      average first fragment length:  144
+SN      average last fragment length:   144
+SN      maximum length: 150
+SN      maximum first fragment length:  150
+SN      maximum last fragment length:   150
+SN      average quality:        39.4
+SN      insert size average:    293.5
+SN      insert size standard deviation: 165.5
+SN      inward oriented pairs:  25539486
+SN      outward oriented pairs: 7646
+SN      pairs with other orientation:   0
+SN      pairs on different chromosomes: 0
+SN      percentage of properly paired reads (%):        100.0
+```
+I am now prepping some files for the DESeq2 portion of this project. I made a new directory again called /counts, and then I have this code I've been trying out but am currently getting an error AGAIN:
+```
+featureCounts     -p     -s 2     -T 8     -t gene     -g ID     -F GTF     -a genomic_modified.gff     -o Col_0h_rep1.counts.txt     Col_0h_rep1.Aligned.sortedByCoord.out.bam
+
+ERROR: invalid parameter: 'Col_0h_rep1.Aligned.sortedByCoord.out.bam' 
+```
+I had tried to symbolically link the sorted bam file there into the new directory, and while it allegedly works, IDK whats happening actually.
+After way more tooling around than it shouldve taken, finally I was able to make this work by typing the entire filepath(lustre/isaac24/proj/UTK0505/ltrott/final/(file)) to the original bam file instead of trying to use the symbolic link that I had created. IDK why I have so many issues with symbolic links.
+I've been using the following code to check symbolic links:
+```
+ls -lhL Col_0h_rep1.Aligned.sortedByCoord.out.bam
+```
+
+Heres the summary thing?:
+```
+Status  /lustre/isaac24/proj/UTK0505/ltrott/final/Col_0h_rep1.Aligned.sortedByCoord.out.bam
+Assigned        49949652
+Unassigned_Unmapped     0
+Unassigned_Read_Type    0
+Unassigned_Singleton    0
+Unassigned_MappingQuality       0
+Unassigned_Chimera      0
+Unassigned_FragmentLength       0
+Unassigned_Duplicate    0
+Unassigned_MultiMapping 1808297
+Unassigned_Secondary    0
+Unassigned_NonSplit     0
+Unassigned_NoFeatures   296207
+Unassigned_Overlapping_Length   0
+Unassigned_Ambiguity    150026
+```
+IDK I probably dont need that but I wanted evidence that this coding nonsense is working.
+Now, I am going to attempt R but I'm going to use the ondemand instead of my standard terminal:
+
+
+
+NEXT:
+A DESeq2 (or equivalent) results table of differentially expressed genes, with your significance thresholds stated explicitly.
+At least two diagnostic/result plots — e.g. PCA or sample-distance heatmap, plus an MA plot or volcano plot.
 
