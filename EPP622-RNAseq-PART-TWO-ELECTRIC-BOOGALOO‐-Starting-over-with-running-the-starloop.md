@@ -222,5 +222,19 @@ EnhancedVolcano(res, x = 'log2FoldChange',
 ```
 <img width="1187" height="847" alt="image" src="https://github.com/user-attachments/assets/0291dfb8-a473-47a4-8f1e-8b530e6e0105" />
 Volcano!!
+FINALLY THE HEATMAP
+
+```
+mat <- assay(vsd)[ head(order(-abs(res$log2FoldChange)), 20), ]
+mat <- mat - rowMeans(mat) 
+mat <- data.frame(mat)
+
+pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
+         cluster_cols=TRUE)
+```
+
+<img width="629" height="458" alt="image" src="https://github.com/user-attachments/assets/aee75c3a-9fe2-4207-9473-6b22e49fad84" />
+
+SUCCESS.
 
 
