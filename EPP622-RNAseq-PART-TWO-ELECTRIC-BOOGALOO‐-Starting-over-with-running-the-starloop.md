@@ -157,6 +157,7 @@ dds <- DESeq(dds)
 plotDispEsts(dds)
 ```
 <img width="552" height="328" alt="image" src="https://github.com/user-attachments/assets/a0a93f27-f2bf-4370-83cf-6fc741021952" />
+
 ```
 > res <- results(dds)
 > head(res)
@@ -183,7 +184,9 @@ low counts [2]     : 2991, 11%
 [1] see 'cooksCutoff' argument of ?results
 [2] see 'independentFiltering' argument of ?results
 ```
+
 then some other things:
+
 ```
 res_ord <- res[order(res$padj, -abs(res$log2FoldChange)),]
 write.csv(res_ord, file="star_featurecounts_results.csv")
@@ -192,12 +195,12 @@ vsd <- vst(dds)
 plotPCA(vsd, intgroup = c("time"))
 ```
 <img width="573" height="217" alt="image" src="https://github.com/user-attachments/assets/14170b71-0f94-4bdb-a7c4-1b27454e9d22" />
+
 ```
 res_time <- results(dds, alpha = 0.05, contrast = c("time", "3h", "0h"))
 plotMA(res_time, ylim=c(-12,12))
 ```
 <img width="364" height="289" alt="image" src="https://github.com/user-attachments/assets/bfe153d3-e1e3-4110-a7f3-8a594fc3faaa" />
-
 
 Maybe thats a lot of extra crap. I want to get this heatmap DONE comeon
 
@@ -209,6 +212,7 @@ res_sig <- res_sig[order(res_sig$padj, -abs(res_sig$log2FoldChange)),]
 write.csv(res_sig, file="star_featurecounts_sig_results.csv")
 ```
 VOLCANO
+
 ```
 EnhancedVolcano(res, x = 'log2FoldChange',
                 lab = row.names(res),
