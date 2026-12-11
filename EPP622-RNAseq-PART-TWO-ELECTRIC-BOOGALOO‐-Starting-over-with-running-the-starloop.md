@@ -95,4 +95,4 @@ done
 
 multiqc .
 ```
-I removed the # I had infront of the multiqc . after first checking to make sure itd work by running it for a second and then cancelling. I'm not sure but I think it may take a bit to run. I think after this tho I should be able to finish this project up?
+I removed the # I had infront of the multiqc . after first checking to make sure itd work by running it for a second and then cancelling. Taking a while to run.
