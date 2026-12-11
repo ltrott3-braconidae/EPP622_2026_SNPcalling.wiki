@@ -96,3 +96,127 @@ done
 multiqc .
 ```
 I removed the # I had infront of the multiqc . after first checking to make sure itd work by running it for a second and then cancelling. Taking a while to run.
+
+Hell yeah it worked. Heres the file path to the multiqc report:
+```
+/lustre/isaac24/proj/UTK0505/ltrott/final/star/multiqc_actualreport.html
+```
+I renamed it
+Anyways
+File path for all the bams:
+```
+/lustre/isaac24/proj/UTK0505/ltrott/final/star/Col_*.bam
+```
+On to the featureCounts again:
+```
+module load anaconda3/2024.06
+conda activate /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/conda/featurecounts
+
+featureCounts \
+    -p \
+    -s 2 \
+    -T 8 \
+    -t gene \
+    -g ID \
+    -F GTF \
+    -a genomic_modified.gff \
+    -o combined.counts.txt \
+    *bam
+```
+I copypasted this from the ryan files, but its effectively the same order of stuff I did to make sure it works. Which it did. Unrelated, I think the subread featureCounts header thingy that pops up when its running is really neat. 
+R is getting a little confusing and I am having to use some ai to help me get this right. I realized that the working directory I had used for myself was not the correct one, so it was using the wrong version of the combined stats for the table. 
+R stuff:
+```
+setwd("/lustre/isaac24/proj/UTK0505/ltrott/final/star")
+> fc <- read.table("combined.counts.txt", header = TRUE, row.names = 1, comment.char = "#", sep = "\t")
+> ncol(fc) 
+> count_matrix <- fc[, 6:ncol(fc)]
+> colnames(count_matrix) <- gsub("\\.Aligned\\.sortedByCoord\\.out\\.bam$", "", colnames(count_matrix))
+> head(count_matrix)
+               Col_0h_rep1 Col_0h_rep2 Col_0h_rep3 Col_3h_rep1 Col_3h_rep2 Col_3h_rep3
+gene-AT1G01010         674         622         614         574         636         572
+gene-AT1G01020         692         694         592         621         674         614
+gene-AT1G03987           0           0           0           0           0           0
+gene-AT1G01030         251         224         206         314         344         299
+gene-AT1G01040        2026        2213        1898        2214        2380        2032
+gene-AT1G03993           0           0           2           4           3           2
+```
+hmm 
+```
+samples <- read_csv("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/star_data.csv")
+samples <- samples[samples$sample_id %in% colnames(count_matrix), ]
+samples$treatment <- factor(samples$treatment)
+> samples$time      <- factor(samples$time)
+> samples$replicate <- factor(samples$replicate)
+count_matrix <- count_matrix[, samples$sample_id]
+dds <- DESeqDataSetFromMatrix(countData = count_matrix, colData = samples, design = ~ time)
+```
+Run DESeq and make plots
+```
+dds <- DESeq(dds)
+plotDispEsts(dds)
+```
+<img width="552" height="328" alt="image" src="https://github.com/user-attachments/assets/a0a93f27-f2bf-4370-83cf-6fc741021952" />
+```
+> res <- results(dds)
+> head(res)
+log2 fold change (MLE): time 3h vs 0h 
+Wald test p-value: time 3h vs 0h 
+DataFrame with 6 rows and 6 columns
+                 baseMean log2FoldChange     lfcSE      stat     pvalue      padj
+                <numeric>      <numeric> <numeric> <numeric>  <numeric> <numeric>
+gene-AT1G01010  613.82382     -0.1445844 0.1049900 -1.377126 0.16847336 0.3055532
+gene-AT1G01020  645.63910     -0.0935370 0.1034252 -0.904392 0.36578732 0.5341130
+gene-AT1G03987    0.00000             NA        NA        NA         NA        NA
+gene-AT1G01030  271.26827      0.4465931 0.1511514  2.954607 0.00313067 0.0112958
+gene-AT1G01040 2117.04157      0.0666153 0.0678095  0.982389 0.32590821 0.4934589
+gene-AT1G03993    1.81662      2.0911582 1.9493101  1.072768 0.28337505        NA
+
+> summary(res)
+out of 26084 with nonzero total read count
+adjusted p-value < 0.1
+LFC > 0 (up)       : 4865, 19%
+LFC < 0 (down)     : 4501, 17%
+outliers [1]       : 12, 0.046%
+low counts [2]     : 2991, 11%
+(mean count < 2)
+[1] see 'cooksCutoff' argument of ?results
+[2] see 'independentFiltering' argument of ?results
+```
+then some other things:
+```
+res_ord <- res[order(res$padj, -abs(res$log2FoldChange)),]
+write.csv(res_ord, file="star_featurecounts_results.csv")
+resultsNames(dds)
+vsd <- vst(dds)
+plotPCA(vsd, intgroup = c("time"))
+```
+<img width="573" height="217" alt="image" src="https://github.com/user-attachments/assets/14170b71-0f94-4bdb-a7c4-1b27454e9d22" />
+```
+res_time <- results(dds, alpha = 0.05, contrast = c("time", "3h", "0h"))
+plotMA(res_time, ylim=c(-12,12))
+```
+<img width="364" height="289" alt="image" src="https://github.com/user-attachments/assets/bfe153d3-e1e3-4110-a7f3-8a594fc3faaa" />
+
+
+Maybe thats a lot of extra crap. I want to get this heatmap DONE comeon
+
+```
+idx <- identify(res$baseMean, res$log2FoldChange)
+rownames(res)[idx]
+res_sig <- as.data.frame(res[ which(res$padj < 0.05),])
+res_sig <- res_sig[order(res_sig$padj, -abs(res_sig$log2FoldChange)),]
+write.csv(res_sig, file="star_featurecounts_sig_results.csv")
+```
+VOLCANO
+```
+EnhancedVolcano(res, x = 'log2FoldChange',
+                lab = row.names(res),
+                pCutoff = 1e-100,
+                FCcutoff = 2,
+                y = 'padj',)
+```
+<img width="1187" height="847" alt="image" src="https://github.com/user-attachments/assets/0291dfb8-a473-47a4-8f1e-8b530e6e0105" />
+Volcano!!
+
+
