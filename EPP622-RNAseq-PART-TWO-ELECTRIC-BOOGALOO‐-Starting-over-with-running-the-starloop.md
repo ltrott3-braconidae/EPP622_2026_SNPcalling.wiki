@@ -64,3 +64,35 @@ I moved the starloop to the star directory that has all of the symbolic links to
 
 I think its working this time? It didnt stop running after a minute like it has in the past. Computer PLS compute!
 10 minutes later and it's still running I think we did it folks.
+Fun thing I learned to do:
+```
+ls -lh *bam
+``` 
+which shows my that the bam files are being created properly:
+```
+-rw-r--r-- 1 ltrott3 isaac2846 2.9G Dec 11 12:52 Col_0h_rep1.Aligned.sortedByCoord.out.bam
+-rw-r--r-- 1 ltrott3 isaac2846 2.8G Dec 11 12:57 Col_0h_rep2.Aligned.sortedByCoord.out.bam
+-rw-r--r-- 1 ltrott3 isaac2846 2.7G Dec 11 13:01 Col_0h_rep3.Aligned.sortedByCoord.out.bam
+-rw-r--r-- 1 ltrott3 isaac2846    0 Dec 11 13:01 Col_3h_rep1.Aligned.sortedByCoord.out.bam
+```
+bcause theyre going from 0 to 2+G! The last one is still running btw. 
+EVERYTHING WORKED 
+Okay- So now I am rerunning samtest2:
+```
+for bamfile in *.bam; do
+    if ! samtools quickcheck "$bamfile"; then
+        echo "Skipping corrupted or empty BAM: $bamfile"
+        continue
+    fi
+
+    SAMPLE=${bamfile%.out.bam}
+    echo "Processing $SAMPLE"
+
+    samtools stats -@ 2 "$bamfile" > "$SAMPLE.stats.txt"
+    samtools flagstat -@ 2 "$bamfile" > "$SAMPLE.flagstat.txt"
+    samtools coverage "$bamfile" > "$SAMPLE.coverage.txt"
+done
+
+multiqc .
+```
+I removed the # I had infront of the multiqc . after first checking to make sure itd work by running it for a second and then cancelling. I'm not sure but I think it may take a bit to run. I think after this tho I should be able to finish this project up?
