@@ -20,7 +20,7 @@ for R1 in *_1.fastq.gz; do
   BASE=$( basename $R1 | sed 's/_1.fastq.gz//g')
 
   STAR \
-    --genomeDir ./Star_index \
+    --genomeDir /lustre/isaac24/proj/UTK0505/ltrott/final/index_star/index_star \
     --readFilesIn $R1 $R2 \
     --runThreadN 16 \
     --readFilesCommand zcat \
@@ -28,13 +28,13 @@ for R1 in *_1.fastq.gz; do
     --outSAMtype BAM SortedByCoordinate \
     --outTmpDir ./tmp_${BASE}/
 done
-
+#edited the genomeDir filepath to make sure it works correctly lol
 ```
 and this should make all of the bam files I need. LOL what I failed to see what that my genomeDir was set to the wrong directory, which resulted in empty bam files. I didnt realizing this until I ran 
 ```
 cat slurm-*.out
 ```
-which was recommended to me via ai, and the output from that command told me exaclt why everything failed. Heres an example:
+which was recommended to me via ai, and the output from that command told me exactly why everything failed. Heres an example:
 ```
 Dec 10 17:26:43 ...... FATAL ERROR, exiting
 Dec 10 17:26:43 ..... started STAR run
@@ -59,3 +59,5 @@ Before I forget, heres that longass env I have to activate before running featur
 ```
 conda activate /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/conda/featurecounts
 ```
+I actually have all of the fastq files, but theyre just in a different directory (star). SO HERE WE GO AGAIN I GUESS.
+I moved the starloop to the star directory that has all of the symbolic links to the fastq files I need. SO FINGERS CROSSED IT WORKS THIS TIME AND I DONT HAVE TO KEEP DOING A BILLION FIXES is this really what coding is like for everyone????
