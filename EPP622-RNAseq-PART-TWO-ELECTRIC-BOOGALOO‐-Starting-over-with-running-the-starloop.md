@@ -234,7 +234,95 @@ pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
 ```
 
 <img width="629" height="458" alt="image" src="https://github.com/user-attachments/assets/aee75c3a-9fe2-4207-9473-6b22e49fad84" />
+<img width="378" height="177" alt="image" src="https://github.com/user-attachments/assets/743d1852-c1d6-4a9e-966a-2b64b9810c79" />
 
-SUCCESS.
+SUCCESS. I am so ready to be done.
+REFLECTION:
+I ran this code with the help of ai, so heres that with the outputs:
+```
+for log in *.Log.final.out; do
+>     echo "=== $log ==="
+>     grep -E "Uniquely mapped reads %|% of reads mapped to multiple loci|% of reads mapped to too many loci|% of reads unmapped" "$log"
+> done
+=== Col_0h_rep1.Log.final.out ===
+                        Uniquely mapped reads % |	97.06%
+             % of reads mapped to multiple loci |	1.36%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.58%
+                     % of reads unmapped: other |	0.00%
+=== Col_0h_rep2.Log.final.out ===
+                        Uniquely mapped reads % |	97.01%
+             % of reads mapped to multiple loci |	1.34%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.64%
+                     % of reads unmapped: other |	0.00%
+=== Col_0h_rep3.Log.final.out ===
+                        Uniquely mapped reads % |	96.98%
+             % of reads mapped to multiple loci |	1.36%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.65%
+                     % of reads unmapped: other |	0.00%
+=== Col_3h_rep1.Log.final.out ===
+                        Uniquely mapped reads % |	97.06%
+             % of reads mapped to multiple loci |	1.32%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.61%
+                     % of reads unmapped: other |	0.00%
+=== Col_3h_rep2.Log.final.out ===
+                        Uniquely mapped reads % |	97.22%
+             % of reads mapped to multiple loci |	1.25%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.53%
+                     % of reads unmapped: other |	0.00%
+=== Col_3h_rep3.Log.final.out ===
+                        Uniquely mapped reads % |	97.00%
+             % of reads mapped to multiple loci |	1.39%
+             % of reads mapped to too many loci |	0.01%
+       % of reads unmapped: too many mismatches |	0.00%
+                 % of reads unmapped: too short |	1.60%
+                     % of reads unmapped: other |	0.00%
+```
+I dont think I'm seeing any red flags. I'm not really entirely sure with this stuff, but I think the low percentages in all the categories following the uniquely mapped reads % implies to me at least that things were fairly clean. Also I read somewhere that standard % for uniquely mapped reads can be around 85-90%, so I think the 97+% probably means its extra clean.
+Then, I had ai help me with code for looking at the featureCounts stuff so here that is (I was trying to make sure I was looking at the correct information etc and trying not to just sift thru files till I found the info I needed hence the ai code stuff fyi):
 
+```
+> fc_sum <- read.table("combined.counts.txt.summary", header = TRUE, row.names = 1)
+> fc_pct <- round(sweep(fc_sum, 2, colSums(fc_sum), "/") * 100, 2)
+> fc_pct[rowSums(fc_sum) > 0, ]
+                        Col_0h_rep1.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.68
+Unassigned_MultiMapping                                      3.46
+Unassigned_NoFeatures                                        0.57
+Unassigned_Ambiguity                                         0.29
+                        Col_0h_rep2.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.73
+Unassigned_MultiMapping                                      3.43
+Unassigned_NoFeatures                                        0.55
+Unassigned_Ambiguity                                         0.29
+                        Col_0h_rep3.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.71
+Unassigned_MultiMapping                                      3.49
+Unassigned_NoFeatures                                        0.53
+Unassigned_Ambiguity                                         0.28
+                        Col_3h_rep1.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.70
+Unassigned_MultiMapping                                      3.31
+Unassigned_NoFeatures                                        0.71
+Unassigned_Ambiguity                                         0.28
+                        Col_3h_rep2.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.85
+Unassigned_MultiMapping                                      3.16
+Unassigned_NoFeatures                                        0.71
+Unassigned_Ambiguity                                         0.27
+                        Col_3h_rep3.Aligned.sortedByCoord.out.bam
+Assigned                                                    95.54
+Unassigned_MultiMapping                                      3.47
+Unassigned_NoFeatures                                        0.72
+Unassigned_Ambiguity                                         0.28
+```
 
