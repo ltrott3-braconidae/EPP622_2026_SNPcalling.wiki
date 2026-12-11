@@ -61,3 +61,5 @@ conda activate /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/conda/featurecou
 ```
 I actually have all of the fastq files, but theyre just in a different directory (star). SO HERE WE GO AGAIN I GUESS.
 I moved the starloop to the star directory that has all of the symbolic links to the fastq files I need. SO FINGERS CROSSED IT WORKS THIS TIME AND I DONT HAVE TO KEEP DOING A BILLION FIXES is this really what coding is like for everyone????
+
+I think its working this time? It didnt stop running after a minute like it has in the past. Computer PLS compute!
