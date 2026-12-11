@@ -325,4 +325,6 @@ Unassigned_MultiMapping                                      3.47
 Unassigned_NoFeatures                                        0.72
 Unassigned_Ambiguity                                         0.28
 ```
+Assigned I think is referring to reads that have aligned uniquely to a single annotated gene(?), unassigned due to multimapping I think then is like the reads align to multiple genes and are therefore not included in the count because it would inaccurately inflate the # of reads?  No features must mean the read mapped somewhere unimportant/unannotated? Ambiguity I think may be a bit similar to multimapping, but cant tell the difference between genes mapped to a single region idk if that makes sense I am just really tired. I think if the numbers were really high in unassigned no features I would be concerned if the library was correct. 
+
 
