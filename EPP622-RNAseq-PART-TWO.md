@@ -30,4 +30,32 @@ for R1 in *_1.fastq.gz; do
 done
 
 ```
-and this should make all of the bam files I need.
+and this should make all of the bam files I need. LOL what I failed to see what that my genomeDir was set to the wrong directory, which resulted in empty bam files. I didnt realizing this until I ran 
+```
+cat slurm-*.out
+```
+which was recommended to me via ai, and the output from that command told me exaclt why everything failed. Heres an example:
+```
+Dec 10 17:26:43 ...... FATAL ERROR, exiting
+Dec 10 17:26:43 ..... started STAR run
+Dec 10 17:26:44 ..... loading genome
+
+EXITING because of FATAL ERROR: could not open genome file ./Star_index//genomeParameters.txt
+SOLUTION: check that the path to genome files, specified in --genomeDir is correct and the files are present, and have user read permsissions
+```
+So I removed all of the empty bams with a good old fashioned rm *bam command, and then fixed the starloop script. WHICH ONCE AGAIN FAILED TO RUN, but this time it was because:
+```
+Dec 10 17:26:47 ...... FATAL ERROR, exiting
+
+EXITING because of fatal ERROR: could not make temporary directory: ./tmp_Col_0h_rep1//
+SOLUTION: (i) please check the path and writing permissions 
+ (ii) if you specified --outTmpDir, and this directory exists - please remove it before running STAR
+```
+LOLOLOL ARGH
+I rm -r Col*, which was a stupid thing to do because now I lost all of my fastq.gz files WHY AM I LIKE THIS I AM SO TIRED
+I ALSO JUST REALIZED THE DIRECTORIES I NEEDED TO REMOVE STARTED WITH tmp_Col AAAAAAAAAA
+
+Before I forget, heres that longass env I have to activate before running featureCounts:
+```
+conda activate /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/conda/featurecounts
+```
